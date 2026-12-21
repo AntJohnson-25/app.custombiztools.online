@@ -7,7 +7,7 @@
 <meta name="color-scheme" content="dark">
 <title>Custom Biz Tools: Free Small Business Tools for Surveys, Financials &amp; Focus</title>
 <meta name="description" content="Free, focused small-business tools by Anthony C Johnson: customer feedback surveys with AI sentiment analysis, a P&amp;L and balance sheet dashboard, a focus music radio with a Pomodoro timer, and an AI model cost calculator. Each tool does one job and runs in your browser.">
-<meta name="keywords" content="business tools, small business software, free business tools, customer feedback tool, survey software, sentiment analysis, P&amp;L dashboard, financial statement visualizer, focus music, Pomodoro timer, AI model pricing, token cost calculator">
+<meta name="keywords" content="business tools, small business software, free business tools, customer feedback tool, survey software, sentiment analysis, P&amp;L dashboard, financial statement visualizer, focus music, Pomodoro timer, AI model pricing, token cost calculator, CSV cleaner, clean customer list">
 <meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="author" content="Anthony C Johnson">
 <link rel="canonical" href="https://custombiztools.online/">
@@ -65,7 +65,7 @@
         {
           "@type": "Question",
           "name": "What is Custom Biz Tools?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Custom Biz Tools (custombiztools.online) is a set of small, single-purpose web tools for small businesses: Custom Inquiries for customer feedback surveys, Eli for financial statement dashboards, Focus Radio for focus music with a Pomodoro timer, Jarod for comparing AI model costs, OpsFlow for mapping workflows, and PortaRag for searching your own documents. Each tool does one job, with no bundled platform to learn." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Custom Biz Tools (custombiztools.online) is a set of small, single-purpose web tools for small businesses: Custom Inquiries for customer feedback surveys, Eli for financial statement dashboards, Focus Radio for focus music with a Pomodoro timer, Jarod for comparing AI model costs, OpsFlow for mapping workflows, PortaRag for searching your own documents, and CSV Checkup for cleaning up customer lists and other CSV files. Each tool does one job, with no bundled platform to learn." }
         },
         {
           "@type": "Question",
@@ -75,7 +75,7 @@
         {
           "@type": "Question",
           "name": "Are the tools free?",
-          "acceptedAnswer": { "@type": "Answer", "text": "Yes, every tool is free to use. Some features run on AI and use your own API key, so that AI usage is billed to you by the provider directly. Custom Inquiries needs an OpenAI or Anthropic key for its sentiment analysis and recommendations. Eli works without a key, and an optional Anthropic or OpenAI key adds AI extraction for messy documents and an AI-written report. Jarod works without a key, and an optional Anthropic or OpenAI key adds live price refresh and AI review. Focus Radio, OpsFlow and PortaRag need no key." }
+          "acceptedAnswer": { "@type": "Answer", "text": "Yes, every tool is free to use. Some features run on AI and use your own API key, so that AI usage is billed to you by the provider directly. Custom Inquiries needs an OpenAI or Anthropic key for its sentiment analysis and recommendations. Eli works without a key, and an optional Anthropic or OpenAI key adds AI extraction for messy documents and an AI-written report. Jarod works without a key, and an optional Anthropic or OpenAI key adds live price refresh and AI review. Focus Radio, OpsFlow, PortaRag and CSV Checkup need no key." }
         },
         {
           "@type": "Question",
@@ -101,6 +101,11 @@
           "@type": "Question",
           "name": "How can I search my PDFs and Word documents privately?",
           "acceptedAnswer": { "@type": "Answer", "text": "PortaRag at portarag.custombiztools.online lets you drop in PDFs, Word documents and notes, ask a question in plain words, and get the exact passage with its file and page. It runs entirely in your browser, so your documents are never uploaded." }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I clean up a customer list or CSV file for free?",
+          "acceptedAnswer": { "@type": "Answer", "text": "CSV Checkup at csv.custombiztools.online finds duplicate rows, tidies phone numbers, emails, dates and numbers, flags rows that need a second look, and exports a cleaned CSV. It runs entirely in your browser, so your file is never uploaded." }
         }
       ]
     },
@@ -160,6 +165,14 @@
       "operatingSystem": "Web",
       "url": "https://portarag.custombiztools.online",
       "description": "Private document search. Drop in PDFs, Word documents and notes, ask a question in plain words, and get the exact passage with its file and page. Runs entirely in your browser; nothing is uploaded."
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "CSV Checkup",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://csv.custombiztools.online",
+      "description": "Free CSV cleaner for customer lists. Finds duplicate rows, tidies phone numbers, emails, dates and numbers, flags rows to review, and exports a cleaned CSV. Runs entirely in your browser; nothing is uploaded."
     }
   ]
     }
@@ -186,6 +199,7 @@
     --green:#2EE59D;
     --violet:#9B6BFF;
     --cyan:#36D6E7;
+    --gold:#FFDA61;
   }
   *{box-sizing:border-box;}
   html,body{margin:0;padding:0;}
@@ -324,6 +338,9 @@
   .card.orange{ --c:var(--orange); }
   .card.green{ --c:var(--green); }
   .card.cyan{ --c:var(--cyan); }
+  .card.gold{ --c:var(--gold); }
+  /* Seventh tool: spans both columns so the grid stays even. */
+  .card.wide{ grid-column:1 / -1; }
 
   /* Big oversized initial sitting in the corner as decoration. */
   .card .ghost{
@@ -382,6 +399,7 @@
   .grid .rise:nth-child(4){ animation-delay:.34s; }
   .grid .rise:nth-child(5){ animation-delay:.42s; }
   .grid .rise:nth-child(6){ animation-delay:.50s; }
+  .grid .rise:nth-child(7){ animation-delay:.58s; }
 
   @media (prefers-reduced-motion:reduce){
     .aurora span, .rise{ animation:none; opacity:1; transform:none; }
@@ -446,7 +464,7 @@
   }
 
   /* Laptop and up: one screen, no page scroll. Headline top-left, About + FAQ
-     below it (scrolls inside its own box), the six tools as a 2x3 grid on the right. */
+     below it (scrolls inside its own box), the seven tools as a 2x3 grid plus one full-width card on the right. */
   @media (min-width:1024px) and (min-height:700px){
     /* body is a column: header on top, the bento takes whatever height is left */
     body{ height:100vh; height:100svh; display:flex; flex-direction:column; }
@@ -493,12 +511,12 @@
   <span class="name">Customizable Business Tools</span>
   <nav><a href="#tools">Tools</a><a href="#about">About</a><a href="#faq">FAQ</a></nav>
 </header>
-<span class="eyebrow live"><span class="dot"></span>6 free tools &middot; live now</span>
+<span class="eyebrow live"><span class="dot"></span>7 free tools &middot; live now</span>
 
 <main class="bento">
   <div class="intro">
     <h1>Small, sharp tools for <span class="hl">running the business.</span></h1>
-    <p>Customer feedback surveys, financial statement dashboards, focus music, AI cost planning, workflow mapping and private document search — each tool does one job well. No bundled platform to learn, no unrelated features in the way. Pick a tool.</p>
+    <p>Customer feedback surveys, financial statement dashboards, focus music, AI cost planning, workflow mapping, private document search and customer list cleanup — each tool does one job well. No bundled platform to learn, no unrelated features in the way. Pick a tool.</p>
     <div class="chips"><span>Free to use</span><span>Runs in your browser</span><span>No sign-up</span></div>
   </div>
 
@@ -592,31 +610,47 @@
       </div>
       <div class="card-foot"><span class="key">No key needed</span><span class="open">Open <span class="arrow">&#8594;</span></span></div>
     </a>
+
+    <a class="card gold wide rise" href="https://csv.custombiztools.online" target="_blank" rel="noopener">
+      <span class="ghost" aria-hidden="true">C</span>
+      <div class="card-top">
+        <div class="icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h8M4 18h5"/><path d="m14 17 3 3 5-6"/></svg>
+        </div>
+        <span class="tag">Data cleanup</span>
+      </div>
+      <div>
+        <h2>CSV Checkup</h2>
+        <p>Drop in a customer list. Find duplicate rows, tidy phone numbers, emails and dates, review anything that looks off, and download a cleaned copy. Your file stays in your browser.</p>
+      </div>
+      <div class="card-foot"><span class="key">No key needed</span><span class="open">Open <span class="arrow">&#8594;</span></span></div>
+    </a>
   </div>
 
   <!-- Same Q&A as the FAQPage JSON-LD in the head. -->
   <section class="box about" id="about" aria-labelledby="about-title">
     <div>
       <h2 id="about-title">About Custom Biz Tools</h2>
-      <p>Custom Biz Tools is a small set of web tools for people running a small business. Instead of one big platform, each tool handles one job: collecting and reading customer feedback, turning financial statements into charts, staying focused through the workday, keeping AI costs in check, mapping workflows, and finding answers in your own documents.</p>
+      <p>Custom Biz Tools is a small set of web tools for people running a small business. Instead of one big platform, each tool handles one job: collecting and reading customer feedback, turning financial statements into charts, staying focused through the workday, keeping AI costs in check, mapping workflows, finding answers in your own documents, and cleaning up customer lists.</p>
       <p>The tools are built by <a href="https://anthonyjctsg.com/">Anthony C Johnson</a>, a data specialist in Sugar Land, Texas, and the founder of <a href="https://ctsg-htx.com/">CTSG</a>, which helps Houston home-service companies get more repeat business from their customer data.</p>
     </div>
     <h2 class="faq-title">FAQ</h2>
     <div class="faq" id="faq">
-      <details open><summary>What is Custom Biz Tools?</summary><p>A set of small, single-purpose web tools for small businesses: Custom Inquiries for customer feedback surveys, Eli for financial statement dashboards, Focus Radio for focus music with a Pomodoro timer, Jarod for comparing AI model costs, OpsFlow for mapping workflows, and PortaRag for searching your own documents. Each tool does one job, with no bundled platform to learn.</p></details>
+      <details open><summary>What is Custom Biz Tools?</summary><p>A set of small, single-purpose web tools for small businesses: Custom Inquiries for customer feedback surveys, Eli for financial statement dashboards, Focus Radio for focus music with a Pomodoro timer, Jarod for comparing AI model costs, OpsFlow for mapping workflows, PortaRag for searching your own documents, and CSV Checkup for cleaning up customer lists and other CSV files. Each tool does one job, with no bundled platform to learn.</p></details>
       <details><summary>Who makes Custom Biz Tools?</summary><p><a href="https://anthonyjctsg.com/">Anthony C Johnson</a>, a data specialist in Sugar Land, Texas, and the founder of <a href="https://ctsg-htx.com/">CTSG</a> (Calamity Technology Solutions Group), which does customer data and follow-up campaigns for Houston home-service companies.</p></details>
       <details><summary>Are the tools free?</summary><p>Yes, every tool is free to use. Some features run on AI and use your own API key, so that AI usage is billed to you by the provider directly:</p>
         <ul class="key-list">
           <li><strong>Custom Inquiries</strong> needs an OpenAI or Anthropic key for its sentiment analysis and recommendations.</li>
           <li><strong>Eli</strong> works without a key. An optional Anthropic or OpenAI key adds AI extraction for messy documents and an AI-written report.</li>
           <li><strong>Jarod</strong> works without a key. An optional Anthropic or OpenAI key adds live price refresh and AI review.</li>
-          <li><strong>Focus Radio</strong>, <strong>OpsFlow</strong> and <strong>PortaRag</strong> need no key.</li>
+          <li><strong>Focus Radio</strong>, <strong>OpsFlow</strong>, <strong>PortaRag</strong> and <strong>CSV Checkup</strong> need no key.</li>
         </ul></details>
       <details><summary>How can I turn a P&amp;L or balance sheet into charts?</summary><p>Upload a profit and loss statement, balance sheet or cash flow statement to <a href="https://eli.custombiztools.online">Eli</a>. It builds an interactive dashboard with charts, trends and a revenue-to-net-income bridge.</p></details>
       <details><summary>How do I analyze customer feedback survey responses?</summary><p><a href="https://app.custombiztools.online">Custom Inquiries</a> runs customer feedback surveys and turns the answers into plain-English sentiment analysis and recommendations, using your own AI key.</p></details>
       <details><summary>Is there free focus music with a Pomodoro timer?</summary><p>Yes. <a href="https://radio.custombiztools.online">Focus Radio</a> plays original focus music with a Pomodoro timer and optional rain and fireplace sounds, and lowers the music during breaks.</p></details>
       <details><summary>How can I compare AI model prices and token costs?</summary><p><a href="https://jarod.custombiztools.online">Jarod</a> compares AI model prices, suggests cheaper models for each task and sizes token budgets by role. It works with Anthropic and OpenAI keys and runs entirely in your browser.</p></details>
       <details><summary>How can I search my PDFs and Word documents privately?</summary><p><a href="https://portarag.custombiztools.online">PortaRag</a> lets you drop in PDFs, Word documents and notes, ask a question in plain words, and get the exact passage with its file and page. It runs entirely in your browser, so your documents are never uploaded.</p></details>
+      <details><summary>How do I clean up a customer list or CSV file for free?</summary><p><a href="https://csv.custombiztools.online">CSV Checkup</a> finds duplicate rows, tidies phone numbers, emails, dates and numbers, flags rows that need a second look, and exports a cleaned CSV. It runs entirely in your browser, so your file is never uploaded.</p></details>
     </div>
     <footer>
       <span>custombiztools.online &middot; by <a href="https://anthonyjctsg.com/">Anthony C Johnson</a> &middot; <a href="https://ctsg-htx.com/">CTSG</a></span>
